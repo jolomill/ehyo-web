@@ -14,6 +14,7 @@ import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { CentralizeVisual, TimeSaveVisual, LevelVisual, WeaknessVisual, SyncVisual, LearningPathVisual } from './components/SolutionVisuals';
 import { EhYoMark } from './components/EhYoMark';
 import { StudyBuilder, type StudyPart, type StudyDetailContext } from './components/StudyBuilder';
+import { TryDemo } from './components/TryDemo';
 import { ArrowRight, Menu, X, Sprout, FolderOpen, Lightbulb, RotateCcw, Scale, Hourglass, Clock, RefreshCw, type LucideIcon } from 'lucide-react';
 
 const Logo = ({ onClick }: { scrolled?: boolean; onClick?: () => void }) => (
@@ -730,6 +731,13 @@ const App: React.FC = () => {
       </header>
 
       <main className={page !== 'home' ? 'hidden' : ''}>
+        {/* Playable demo: "I don't know" → mistakes caught → weak spots → lessons */}
+        <section id="try" className="py-24 md:py-32 bg-ehyo-bg">
+          <div className="container mx-auto px-6">
+            <TryDemo key={lang} lang={lang} />
+          </div>
+        </section>
+
         {/* Philosophy Section - Updated Layout */}
         {/* "Spending a lot of time on languages?" on the left, "How EhYo fits you" on the right;
             the route the visitor builds opens full width below both */}
